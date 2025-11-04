@@ -1,0 +1,101 @@
+# Default configuration for RL Energy Management
+
+# Environment settings
+environment:
+  battery_capacity: 10.0
+  max_action: 1.0
+  initial_battery: 5.0
+  hours: 24
+  price_base: 0.1
+  price_peak_multiplier: 3.0
+  peak_hours: [18, 22]
+  demand_base: 1.0
+  demand_peak: 2.0
+
+# Training settings
+training:
+  total_timesteps: 100000
+  eval_freq: 10000
+  save_freq: 50000
+  log_interval: 1000
+  seed: 42
+
+# Agent settings
+agents:
+  ppo:
+    learning_rate: 3e-4
+    n_steps: 2048
+    batch_size: 64
+    n_epochs: 10
+    gamma: 0.99
+    gae_lambda: 0.95
+    clip_range: 0.2
+    ent_coef: 0.0
+    vf_coef: 0.5
+    max_grad_norm: 0.5
+    verbose: 1
+    
+  sac:
+    learning_rate: 3e-4
+    buffer_size: 100000
+    learning_starts: 1000
+    batch_size: 256
+    tau: 0.005
+    gamma: 0.99
+    train_freq: 1
+    gradient_steps: 1
+    ent_coef: "auto"
+    target_update_interval: 1
+    target_entropy: "auto"
+    verbose: 1
+    
+  td3:
+    learning_rate: 3e-4
+    buffer_size: 100000
+    learning_starts: 1000
+    batch_size: 256
+    tau: 0.005
+    gamma: 0.99
+    train_freq: 1
+    gradient_steps: 1
+    policy_delay: 2
+    target_policy_noise: 0.2
+    target_noise_clip: 0.5
+    verbose: 1
+    
+  dqn:
+    learning_rate: 1e-4
+    buffer_size: 50000
+    learning_starts: 1000
+    batch_size: 32
+    tau: 1.0
+    gamma: 0.99
+    train_freq: 4
+    gradient_steps: 1
+    target_update_interval: 1000
+    exploration_fraction: 0.1
+    exploration_initial_eps: 1.0
+    exploration_final_eps: 0.05
+    verbose: 1
+
+# Logging settings
+logging:
+  level: "INFO"
+  log_file: "logs/training.log"
+  tensorboard_log: "logs/tensorboard/"
+  wandb_project: "rl-energy-management"
+  wandb_entity: null
+
+# Paths
+paths:
+  models_dir: "models"
+  logs_dir: "logs"
+  results_dir: "results"
+  configs_dir: "configs"
+
+# Visualization settings
+visualization:
+  save_plots: true
+  plot_format: "png"
+  dpi: 300
+  style: "seaborn-v0_8"
